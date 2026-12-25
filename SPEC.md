@@ -17,7 +17,7 @@ uncertainty for criterion studies). An IRT estimator sits under measure.
 
 It is not a general-purpose benchmark-auditing product. It carries no claim the papers do not carry.
 The ship condition — the day it is the analysis code behind a real study — was met by the
-recomputation of One Capability's twelve tables (T7) and the cross-family review (T8); v0.1 adds the
+recomputation of One Capability's twelve tables (T7) and the code review (T8); v0.1 adds the
 door for other people's data (`benchprobe.scores`, `benchprobe.studies`, the quickstart) and is
 tagged by Louis (rule 10).
 
@@ -36,6 +36,30 @@ tagged by Louis (rule 10).
 dashboards, a web UI, "auditing" wrappers that hide the statistics. The thesis pipeline's inference and
 grading layers live in the thesis repository, and call benchprobe for analysis only.
 
+### 1a. Scope as amended (25 December 2026, ticket T10)
+
+The table above is the September scope and still describes every shipped estimator. Two additions are
+now in scope, each built by its own ticket:
+
+- **Readers for evaluation records that already exist.** They turn published or local result files
+  into a `ScoreMatrix`. They read files; they do not download them, run a model or rescore an answer.
+- **Saturation reports.** Whether a benchmark still separates the strongest models, and with what
+  precision.
+
+A proposal is in scope when all four of these hold:
+
+1. it analyses results that already exist;
+2. it answers a measurement question (reliability, structure, prediction, scale or precision);
+3. it reports the uncertainty of what it estimates;
+4. it can be validated against published numbers.
+
+A reader estimates nothing, so for a reader the third condition means carrying through whatever
+uncertainty the record states, and the fourth means recovering the score the record publishes.
+
+The exclusions above stand unchanged. Two further ideas were considered and left out: choosing small
+item subsets that stand in for a benchmark (tinyBenchmarks and MetaBench cover it), and predicting item
+difficulty from item text (it needs a trained text model).
+
 ## 2. Signatures agreed per ticket
 
 Conventions. "Indicator matrix" means models × benchmarks, one column per benchmark, z-scored with
@@ -46,7 +70,7 @@ join to the archived tables without renaming.
 
 ### T1 (6 September 2026) — provisional signatures the golden tests call
 
-Agreed by the coordinating session so that `tests/golden/test_one_capability.py` could be written.
+Agreed so that `tests/golden/test_one_capability.py` could be written.
 Each is confirmed or amended by the ticket that implements it (T2 `io`, T3 `measure`, T4 `predict`);
 an amendment changes the test's call, never its number.
 

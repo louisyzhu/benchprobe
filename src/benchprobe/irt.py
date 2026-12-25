@@ -103,7 +103,7 @@ def scale_repair_report(table: pd.DataFrame) -> pd.DataFrame:
     and ``share_on_two_decimal_percent_grid``: the fraction of stored scores that are *bit-for-bit*
     equal to ``round(score * 100, 2) / 100``.
 
-    What that test proves, and what it does not (T8, Codex review): it is a test of **grid
+    What that test proves, and what it does not (T8 review): it is a test of **grid
     membership** — that the stored value is the double nearest to some k/10000 — not of the
     value's history. A native ratio of counts lands on that grid whenever its denominator divides
     10000, and about 60 % of the panel's other cells do. The evidence for the repair is therefore
@@ -236,7 +236,7 @@ def build_panel(
     # panel has 88: one cell (glm-5.2_unknown on gbaeval_external, score 1/5807 = 0.000172) lies
     # inside epsilon without being on the boundary, and the archive's own count includes it. So the
     # archive counted the cells its clip moved, and the prose is off by one. benchprobe reproduces
-    # the recorded count, on the rule that reproduces it (T8, Codex review; docs/decisions.md).
+    # the recorded count, on the rule that reproduces it (T8 review; docs/decisions.md).
     n_squeezed = int(np.sum((proportion <= eps) | (proportion >= 1.0 - eps)))
     proportion = np.clip(proportion, eps, 1.0 - eps)
 
@@ -374,7 +374,7 @@ class CrmFit:
     ``converged`` is the archive's criterion (:class:`Convergence`), not the optimiser's own
     success flag; the flag is kept as ``convergence.lbfgs_success``. ``priors`` are the penalty
     scales this fit was made with, so anything derived from it (standard errors, in particular)
-    uses the same prior rather than a global default (T8, Codex review, defect 9).
+    uses the same prior rather than a global default (T8 review, defect 9).
     """
 
     theta: np.ndarray

@@ -9,7 +9,7 @@ abilities, standard errors, objectives and residual scale.
 Reproducibility tier: *recomputed*, for these quantities and no others (rule 7,
 docs/reproducibility.md). Nothing here is bit-for-bit — a different optimiser implementation
 cannot be — so every tolerance needs a reason that is not "what passed". At T6 the reason given
-was reporting precision; the T8 review (Codex) pointed out that the archived CSVs carry full
+was reporting precision; the T8 review pointed out that the archived CSVs carry full
 floats, so that reason was wrong. The reason now, from T6.1's Hessian diagnostics:
 
 **The archive's published solution is not at the exact optimum, and it says by how much.** Its
@@ -142,7 +142,7 @@ def worst(archive: pd.Series, ours: pd.Series, tol: float, label: str) -> None:
     """Largest absolute deviation, with a NaN anywhere counted as failure.
 
     ``Series.max()`` skips NaN, so without the explicit check a partly-NaN recomputation could
-    pass on its finite remainder (T8, Codex review, defect 1).
+    pass on its finite remainder (T8 review, defect 1).
     """
     ours = ours.reindex(archive.index)
     bad = ours[~np.isfinite(ours.to_numpy(dtype=float))]
@@ -311,7 +311,7 @@ def test_abilities_and_standard_errors_match_the_published_table(fit, snapshot):
 
 
 def test_ability_ranking_is_preserved(fit, snapshot):
-    """Abilities are used as a ranking, and a ranking has no decimal tolerance (T8, Codex).
+    """Abilities are used as a ranking, and a ranking has no decimal tolerance (T8 review).
 
     Every pair of models the archive orders by more than the ability tolerance must be ordered the
     same way here; pairs closer than that are inside the optimiser's resolution and may legitimately

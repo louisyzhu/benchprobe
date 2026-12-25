@@ -137,7 +137,7 @@ def caption(
     whose criterion was not applied (``judged=False``, quick runs) says *that* first, before
     naming the tier it would have been judged against; and a table some of whose columns were
     copied from the archive names them in its opening clause, not in a trailing note
-    (T8, Codex review, defect 8)."""
+    (T8 review, defect 8)."""
     src = snapshot.manifest.get("source", {})
     origin = f"{src.get('repository', '?')} @ {str(src.get('commit', '?'))[:8]}"
     if not judged and tier in (RECOMPUTED, STATISTICAL):

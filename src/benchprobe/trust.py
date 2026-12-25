@@ -443,7 +443,7 @@ def gstudy_two_way(X) -> GStudy:
     ``Phi`` is ``v_p / (v_p + (v_facet + v_e) / R)``, exactly as the archive's phrasing G-study
     computes it (rule 3: the archive's output is the oracle).
 
-    What that formula is (T8, Codex review, defect 7): dividing the facet and residual components
+    What that formula is (T8 review, defect 7): dividing the facet and residual components
     by ``R`` gives the dependability of a score *averaged over R conditions of the facet*
     (Brennan's Φ with n′ = R). The archive's docstring describes it as the dependability when "a
     deployment commits to one phrasing rather than averaging over R of them"; that reading

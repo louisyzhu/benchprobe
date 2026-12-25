@@ -1,7 +1,7 @@
 # Contributing to benchprobe
 
 benchprobe is the analysis layer behind a set of evaluation-validity studies. Its scope is fixed by
-[`SPEC.md`](SPEC.md) and its working rules by [`CLAUDE.md`](CLAUDE.md); both are short and both are
+[`SPEC.md`](SPEC.md) and its working rules by [`docs/rules.md`](docs/rules.md); both are short and both are
 binding on contributions.
 
 ## Reporting a problem
@@ -54,8 +54,8 @@ Work on a branch, one topic per branch, and open a pull request. Before it can b
    record in `docs/decisions.md`.
 2. **Every reported output states its reproducibility tier** — *recomputed*, *statistically
    reproduced*, or *regenerated* — and "fully reproducible" is used only for the first.
-3. **New statistical methods need an issue first.** Scope is `SPEC.md`; the package deliberately
-   does not grow into benchmark construction, scraping, model inference, leaderboards or dashboards.
+3. **New statistical methods need an issue first.** Scope is `SPEC.md`, whose §1a gives the four
+   conditions a proposal has to meet; the package deliberately does not grow into benchmark construction, scraping, model inference, leaderboards or dashboards.
 
 ## Adding a study
 
