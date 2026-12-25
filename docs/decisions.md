@@ -428,3 +428,21 @@ GitHub/Zenodo only). Judgement calls made:
   released by an agent (rule 10).
 - **Pins:** `pypa/gh-action-pypi-publish` by full commit SHA (v1.14.3), `twine==7.0.0`; the
   first-party `actions/*` and `astral-sh/setup-uv` by major tag, matching `ci.yml`.
+
+**Correction (25 December 2026).** The "gated three ways" entry above is wrong about the third gate.
+The `pypi` environment has no protection rules, so v0.1.1 was published without a manual approval and
+the next release would be too. The other two gates hold. Adding a required reviewer to the environment
+is a repository setting for Louis.
+
+# T10 — scope amended (2026-12-25)
+
+Louis loosened the September scope rule, chose the record readers, and delegated the remaining choices
+with the instruction that they suit measurement science, reproducibility, transparency and rigour.
+
+- **In:** readers for existing evaluation records; saturation reports. SPEC §1a.
+- **Out:** small item subsets (existing tools cover it) and predicting difficulty from text (needs a
+  trained text model, and nothing here could validate it). The September exclusions are unchanged.
+- **Four conditions replace case-by-case argument** for later proposals (SPEC §1a). They restate what
+  the shipped estimators already satisfy.
+- **SPEC §1 is left verbatim** because it records the handoff; the amendment sits beside it.
+- **Rule 4 is unchanged.** Being in scope does not authorise a method; each one still needs a ticket.

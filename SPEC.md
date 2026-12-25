@@ -36,6 +36,30 @@ tagged by Louis (rule 10).
 dashboards, a web UI, "auditing" wrappers that hide the statistics. The thesis pipeline's inference and
 grading layers live in the thesis repository, and call benchprobe for analysis only.
 
+### 1a. Scope as amended (25 December 2026, ticket T10)
+
+The table above is the September scope and still describes every shipped estimator. Two additions are
+now in scope, each built by its own ticket:
+
+- **Readers for evaluation records that already exist.** They turn published or local result files
+  into a `ScoreMatrix`. They read files; they do not download them, run a model or rescore an answer.
+- **Saturation reports.** Whether a benchmark still separates the strongest models, and with what
+  precision.
+
+A proposal is in scope when all four of these hold:
+
+1. it analyses results that already exist;
+2. it answers a measurement question (reliability, structure, prediction, scale or precision);
+3. it reports the uncertainty of what it estimates;
+4. it can be validated against published numbers.
+
+A reader estimates nothing, so for a reader the third condition means carrying through whatever
+uncertainty the record states, and the fourth means recovering the score the record publishes.
+
+The exclusions above stand unchanged. Two further ideas were considered and left out: choosing small
+item subsets that stand in for a benchmark (tinyBenchmarks and MetaBench cover it), and predicting item
+difficulty from item text (it needs a trained text model).
+
 ## 2. Signatures agreed per ticket
 
 Conventions. "Indicator matrix" means models × benchmarks, one column per benchmark, z-scored with

@@ -26,7 +26,7 @@ NumPy, SciPy, pandas, scikit-learn, factor_analyzer. No GPU, no service, no UI. 
 ## Install
 
 ```sh
-pip install benchprobe            # from PyPI, once v0.1 is tagged
+pip install benchprobe            # from PyPI
 pip install git+https://github.com/louisyzhu/benchprobe   # or from the repository
 ```
 
