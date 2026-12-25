@@ -278,6 +278,21 @@ records it at the *recomputed* tier for those quantities only. It needs no PyTor
 Adam-then-L-BFGS fit is reproduced in NumPy/SciPy with an analytic gradient, and the `irt` optional
 extra is retained unused.
 
+### T11 (25 December 2026) — `benchprobe.records`, readers for existing records (§1a)
+
+- `read_results(source) -> DataFrame`: one row per published score in Every Eval Ever aggregate
+  records (schema 0.2 and 0.3). `source` is a file, a folder or an iterable of either.
+- `read_samples(source, *, on_mismatch="warn") -> DataFrame`: one row per item-level score. Prompts and
+  outputs are not kept.
+- `check_samples(source) -> DataFrame`: per item-level file, the mean of its items against the score its
+  aggregate published, and any failed row count, checksum or id check.
+- `to_matrix(records, *, model="model", aggregate="error", mix_sources=False) -> ScoreMatrix`.
+- `RecordError(ValueError)`: a file that is not a known record, or one that contradicts its aggregate
+  under `on_mismatch="error"`.
+
+`score` is a proportion or `NaN` with the reason in `excluded`; nothing is reversed, rescaled from
+another range or imputed. The module reads files only and estimates nothing.
+
 ## 3. Names used by the archive and kept here
 
 **Benchmarks** (key → label, block), in the archive's order:
