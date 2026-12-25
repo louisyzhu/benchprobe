@@ -20,9 +20,8 @@ any test battery:
 
 Every estimator is validated by reproducing the published numbers of three studies from hash-pinned
 data. 44 acceptance tests, with tolerances declared before the code was written and never loosened;
-a per-number reproducibility ledger (`docs/reproducibility.md`) stating whether each figure is
-*recomputed*, *statistically reproduced* or *regenerated*; and an independent review by a model from
-a different family, adjudicated finding by finding in `docs/decisions.md`.
+and a per-number reproducibility ledger (`docs/reproducibility.md`) stating whether each figure is
+*recomputed*, *statistically reproduced* or *regenerated*.
 
 | Study | Reproduced to |
 |---|---|

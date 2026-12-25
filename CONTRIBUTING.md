@@ -1,7 +1,7 @@
 # Contributing to benchprobe
 
 benchprobe is the analysis layer behind a set of evaluation-validity studies. Its scope is fixed by
-[`SPEC.md`](SPEC.md) and its working rules by [`CLAUDE.md`](CLAUDE.md); both are short and both are
+[`SPEC.md`](SPEC.md) and its working rules by [`docs/rules.md`](docs/rules.md); both are short and both are
 binding on contributions.
 
 ## Reporting a problem

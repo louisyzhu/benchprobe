@@ -38,10 +38,10 @@ def test_spec_lists_every_module():
         assert f"`benchprobe.{name}`" in spec
 
 
-RULES = (  # handoff §5, verbatim; CLAUDE.md must carry exactly these, in this order
+RULES = (  # docs/rules.md must carry exactly these, in this order
     "Never alter a golden number, a tolerance or a seed to make a test pass. "
     "A failing golden test is a finding; report it.",
-    "Never claim a result, test outcome or file state not present in this session's own output.",
+    "Never claim a result, test outcome or file state that you have not seen in your own output.",
     "Edits move code, never numbers. Any numerical difference from an archived table is reported "
     "with the archive value, the recomputed value and the tolerance.",
     "No new statistical methods without a ticket. No scope beyond `SPEC.md`.",
@@ -55,17 +55,16 @@ RULES = (  # handoff §5, verbatim; CLAUDE.md must carry exactly these, in this 
     "package emits.",
     "The environment is pinned (uv, lockfile). A fresh clone runs the smoke test by one "
     "documented command.",
-    "Nothing is tagged, published to PyPI, or made public by an agent. Louis does that, on the "
-    "ship date.",
+    "Nothing is tagged, published to PyPI, or made public except by the maintainer.",
 )
 
 
-def test_claude_md_carries_the_ten_rules_verbatim():
-    text = (REPO / "CLAUDE.md").read_text(encoding="utf-8")
+def test_rules_file_carries_the_ten_rules_verbatim():
+    text = (REPO / "docs" / "rules.md").read_text(encoding="utf-8")
     found = re.findall(r"^(\d+)\. (.+)$", text, flags=re.MULTILINE)
     assert [n for n, _ in found] == [str(i) for i in range(1, 11)], "expected rules 1-10, once each"
     for (number, actual), expected in zip(found, RULES, strict=True):
-        assert actual == expected, f"rule {number} differs from the handoff text:\n{actual}"
+        assert actual == expected, f"rule {number} differs from the agreed text:\n{actual}"
 
 
 def _workflows() -> list[Path]:

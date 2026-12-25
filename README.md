@@ -16,10 +16,9 @@ it answers four questions the evaluation literature keeps asking by hand:
 
 What makes it different from writing these yourself: **every estimator is validated by reproducing
 the published numbers of three studies from hash-pinned data** — 44 acceptance tests, tolerances
-declared before the code was written and never loosened, a reproducibility ledger stating for each
-number whether it is *recomputed*, *statistically reproduced* or *regenerated*, and a review by a
-model from a different family on record. The studies are the library's validation suite, not its
-purpose; your data is.
+declared before the code was written and never loosened, and a reproducibility ledger stating for each
+number whether it is *recomputed*, *statistically reproduced* or *regenerated*. The studies are the
+library's validation suite, not its purpose; your data is.
 
 NumPy, SciPy, pandas, scikit-learn, factor_analyzer. No GPU, no service, no UI. Python ≥ 3.12.
 
@@ -94,10 +93,10 @@ this is it.
 
 ## Rules the repository runs by
 
-`CLAUDE.md` — ten rules, checked by a smoke test. The ones a user should know: a golden number,
+`docs/rules.md` — ten rules, checked by a smoke test. The ones a user should know: a golden number,
 tolerance or seed is never changed to make a test pass (a failing golden test is a finding and is
 reported); every reported number has a test; every output states its reproducibility tier; the
-environment is pinned; nothing is published by an agent.
+environment is pinned; only the maintainer publishes.
 
 ## Data
 

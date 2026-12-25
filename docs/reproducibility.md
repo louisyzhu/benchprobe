@@ -181,7 +181,7 @@ both values (rule 3) and decided at T3.
    README's line "Economic-dense subset: 103 models … (Task-2 grid)" is the one surface that disagrees.
    Settled at T2: `build_grid` produces both (96 and 103), the golden grid rows pass, and
    `tests/io/test_io.py::test_economic_dense_contains_the_complete_case_grid` pins the strict nesting.
-   The README wording is a finding for the coordinating thread.
+   The README wording is a finding for that archive.
 2. **Which of the twelve archived tables can be recomputed at all from the archived inputs?** The
    archive README lists twelve tables the notebook reads rather than derives. Two acceptance rows
    depended on values that exist only in those tables: the logistic-fit date-R² of 0.505 (the notebook

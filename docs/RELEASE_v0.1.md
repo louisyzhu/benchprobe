@@ -10,7 +10,7 @@ Status on 10 September 2026, branch `v0.1-door`. Handoff §9, definition of done
 | Golden tests green within tolerance | 44 (One Capability 20 + tables 3 + JUDGe 9 + Price of Intelligence 12); last full run 44 passed in 2777 s |
 | `docs/reproducibility.md` states the tier for every output | done |
 | CITATION.cff and licence present | MIT; CITATION.cff with the three studies as references |
-| Cross-family QA sweep recorded | done — Codex, 10 Sept 2026, `docs/decisions.md` T8 |
+| Code review recorded | done — 10 Sept 2026, `docs/decisions.md` T8 |
 | Ship condition: the analysis code behind a real study | met by the One Capability recomputation (arXiv:2608.29420) |
 | A door for data that is not one of the studies | `benchprobe.scores.ScoreMatrix`, `irt.panel_from_long` / `fit_single_stage`, `benchprobe.studies`, `examples/quickstart.py` — done |
 | Wheel builds and installs in a clean environment | `uv build`; `pip install dist/benchprobe-0.1.0-py3-none-any.whl` in a fresh venv imports every module, verifies the vendored snapshots and reproduces the JUDGe KR-20 and the Price of Intelligence residual scale |
@@ -50,4 +50,4 @@ The repository can stay private until the release; a private repository cannot b
 > parameters, abilities, objectives and Hessian convergence diagnostics reproduce to the archive's
 > own stopping distance, from a re-implementation of its stated model, since that archive ships no
 > estimation code. Three corrections to the archives found in the course of this work are recorded
-> in `docs/decisions.md`. A review by a model from a different family (Codex) is recorded there too.
+> in `docs/decisions.md`.

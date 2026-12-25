@@ -17,7 +17,7 @@ uncertainty for criterion studies). An IRT estimator sits under measure.
 
 It is not a general-purpose benchmark-auditing product. It carries no claim the papers do not carry.
 The ship condition — the day it is the analysis code behind a real study — was met by the
-recomputation of One Capability's twelve tables (T7) and the cross-family review (T8); v0.1 adds the
+recomputation of One Capability's twelve tables (T7) and the code review (T8); v0.1 adds the
 door for other people's data (`benchprobe.scores`, `benchprobe.studies`, the quickstart) and is
 tagged by Louis (rule 10).
 
@@ -70,7 +70,7 @@ join to the archived tables without renaming.
 
 ### T1 (6 September 2026) — provisional signatures the golden tests call
 
-Agreed by the coordinating session so that `tests/golden/test_one_capability.py` could be written.
+Agreed so that `tests/golden/test_one_capability.py` could be written.
 Each is confirmed or amended by the ticket that implements it (T2 `io`, T3 `measure`, T4 `predict`);
 an amendment changes the test's call, never its number.
 

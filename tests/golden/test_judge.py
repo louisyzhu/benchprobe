@@ -39,7 +39,7 @@ SNAPSHOT = "judge_2026-08-31"
 REFERENCE = Path(__file__).with_name("judge_sweeps_reference.json")
 
 # The oracles these tests read from files, pinned here so that changing a fixture or a manifest
-# entry fails the test instead of moving the target (T8, Codex review, defect 2).
+# entry fails the test instead of moving the target (T8 review, defect 2).
 REFERENCE_SHA256 = "ebda3c5102588ddae7c73f86f6f3c354175f58429cabb09cdbfbc7d24cf0f77c"
 SWEEP_GRID_SHA256 = "818830ffb448af8b035574e44441a7362185e2a466282a18e7f21630db39abcb"
 MANIFEST_SHA256 = "0d4c08d91010263f249f1b2774c270f7fbbfaa45f9495d1ad94ce575435c8530"
