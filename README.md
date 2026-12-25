@@ -67,6 +67,25 @@ Conventions: scores are proportions in [0, 1] (`scale="percent"` divides by 100)
 means (`aggregate="mean"`). `ScoreMatrix` does bookkeeping only — every number comes from the four
 layers.
 
+## Reading published evaluation records
+
+`benchprobe.records` reads [Every Eval Ever](https://github.com/evaleval/every_eval_ever) records, the
+EvalEval Coalition's shared format. Its converters also produce the format from Inspect, HELM and
+lm-evaluation-harness logs. The reader works on files you already have and downloads nothing.
+
+```python
+from benchprobe.records import check_samples, read_results, read_samples, to_matrix
+
+sm = to_matrix(read_results("data/helm_capabilities"))  # models × published scores
+items = to_matrix(read_samples("data/gsm8k"))           # models × questions
+print(check_samples("data/gsm8k"))                      # do the items give the published score?
+```
+
+A score is used only when its record declares a 0–1 or 0–100 scale on which higher is better;
+everything else is kept raw with the reason. Repeated cells, and items scored by more than one
+evaluator or harness, are refused until you say what to do with them. Leave out composite rows, such as
+HELM's "Mean score", before a factor analysis: they are averages of the other columns.
+
 ## The three studies it reproduces
 
 `benchprobe.studies` holds one function per study; nothing outside that package knows a benchmark

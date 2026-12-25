@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `benchprobe.records` reads Every Eval Ever evaluation records, aggregate and item-level, into a
+  `ScoreMatrix`, and compares item-level files with the scores they were published as.
+- SPEC §1a amends the scope.
+
 ## 0.1.1 — 2026-10-22
 
 First PyPI release; packaging and docs only, no code changes.

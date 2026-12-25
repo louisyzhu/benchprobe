@@ -443,3 +443,34 @@ reproducibility, transparency and rigour.
   the shipped estimators already satisfy.
 - **SPEC §1 is left verbatim** because it records the handoff; the amendment sits beside it.
 - **Rule 4 is unchanged.** Being in scope does not authorise a method; each one still needs a ticket.
+
+# T11 — `benchprobe.records` (2026-12-25)
+
+A reader for Every Eval Ever records (evaleval/every_eval_ever, schema 0.3.0 at commit `889c994`). No
+estimator changed and no dependency was added.
+
+- **One reader, not one per tool.** The coalition ships converters from Inspect, HELM and
+  lm-evaluation-harness, and its datastore already holds the Holistic Agent Leaderboard results. A
+  separate Inspect reader would duplicate the converter.
+- **Only a declared 0–1 or 0–100 scale with higher better becomes a proportion.** Ranks, Elo ratings and
+  costs also carry finite bounds in the datastore, so rescaling by the bounds alone would turn them into
+  proportions that mean nothing. Metrics where lower is better are left out, not reversed: 1 minus the
+  score is not always the complementary quantity.
+- **A column never mixes evaluators or harnesses by default,** because that confounds the model with how
+  it was tested.
+- **Repeated cells are refused, as in `ScoreMatrix`.** They are common: HAL lists one model under several
+  agent scaffolds and reasoning settings.
+- **Mismatches warn by default and do not stop the read.** See the second finding.
+
+Checked on public records at datastore revision `6b0e274` (evaleval/EEE_datastore), 106 item-level files
+from seven collections, downloaded for the check and not vendored:
+
+- **GAIA, MMMU open-ended, GSM8K and theory-of-mind (34 files): the mean of the item scores equals the
+  published score in every file,** with a largest difference of 0.0.
+- **The same 34 files all fail the checksum and evaluation-id checks.** Their row counts and model ids
+  agree. The records look migrated from an earlier schema after the item files were hashed; that cause is
+  inferred, not confirmed.
+- **A few records in the other collections publish a score that is not the mean of their items.**
+  `check_samples` lists them. A metric need not be an item mean, so this is a question for whoever
+  produced the record, and the reader reports it without correcting it.
+- **HELM Capabilities reads as a complete 68 × 6 matrix,** one column of which is the mean of the others.
