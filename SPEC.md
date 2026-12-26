@@ -46,6 +46,11 @@ now in scope, each built by its own ticket:
 - **Saturation reports.** Whether a benchmark still separates the strongest models, and with what
   precision.
 
+Added by ticket T12 (26 December 2026), under the four conditions below:
+
+- **Study planning from a pilot.** How many items and runs an evaluation needs, estimated from scores
+  that already exist.
+
 A proposal is in scope when all four of these hold:
 
 1. it analyses results that already exist;
@@ -292,6 +297,25 @@ extra is retained unused.
 
 `score` is a proportion or `NaN` with the reason in `excluded`; nothing is reversed, rescaled from
 another range or imputed. The module reads files only and estimates nothing.
+
+### T12 (26 December 2026) — `benchprobe.plan`, items and runs for a planned evaluation (§1a)
+
+- `components(scores, *, model="model", item="item", run="run", score="score") -> Components`: variance
+  components of a balanced models × items pilot in long form. `run=None` reads a pilot with one answer
+  per model and item.
+- `Components`: `.model`, `.item`, `.model_item`, `.run`, `.cell` (`model_item + run / n_runs`),
+  `.n_models`, `.n_items`, `.n_runs`. `Components.from_values(*, model_item, run, model=nan, item=nan)`
+  takes published components and has no interval.
+- `detectable_difference(components, *, items, runs=1, alpha=0.05, power=0.8) -> Interval`: the smallest
+  true difference between two models that the design detects, in score units.
+- `plan(components, *, difference, runs=(1,), max_items=None, alpha=0.05, power=0.8) -> DataFrame`: one
+  row per number of runs, with columns `runs`, `items`, `items_low`, `items_high`, `answers_per_model`,
+  `reachable` and `note`.
+- `Interval(point, low, high)`: a 95 % interval, `NaN` where the pilot cannot supply one.
+
+Refused: an unbalanced pilot, repeated rows, missing scores, and a plan for several runs from a pilot
+with one. Judges, cost, item clusters and adjustment for several comparisons are not covered.
+`trust.gstudy_two_way` is unchanged.
 
 ## 3. Names used by the archive and kept here
 

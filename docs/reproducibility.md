@@ -124,6 +124,43 @@ recorded here so the gap is not mistaken for agreement. Also out of scope at T6:
 `information_curves.csv`, `dif_tests.csv`, `agreement_2pl.json`, `saturation*`, `kane_audit.json`
 and the sensitivity fits — none is vendored and none is claimed.
 
+### Study planner (T12)
+
+These rows check a formula against published examples. No archive is involved, so the tiers above do not
+apply to them. The tests are in `tests/plan/test_plan.py`.
+
+| Output | Published value | Source | Tolerance | Computed here |
+|---|---|---|---|---|
+| Variance components, `Machines` data | 22.858 / 13.909 / 0.925 | Meier, *ANOVA and Mixed Models*, §6.2.1 (lme4 output) | 0.0005 each | 22.858 / 13.909 / 0.925 |
+| Items for a 3-point difference | 969 | Miller (2024), after Eq. 9 | exact | 969 |
+| Detectable difference, 198 items, 1 run | 13.2 % | Miller (2024), after Eq. 10 | 0.1 pp | 13.27 % |
+| Detectable difference, 198 items, 10 runs | 7.5 % | same | 0.1 pp | 7.57 % |
+
+Simulated coverage of the nominal 95 % interval on the detectable difference, 10,000 pilots per row. "Runs"
+is the number planned. A pilot that yielded no interval counts as a miss.
+
+| Scores | Models × items × runs in the pilot | 1 run | 2 runs | 3 runs | 5 runs | 10 runs |
+|---|---|---|---|---|---|---|
+| Normal, σ²(model×item) 0.03, σ²(run) 0.09 | 5 × 50 × 2 | 95.3 % | 95.0 % | 95.0 % | 94.9 % | 94.9 % |
+| Normal, σ²(model×item) 0.03, σ²(run) 0.09 | 2 × 30 × 2 | 96.1 % | 95.1 % | 94.4 % | 94.3 % | 94.2 % |
+| Normal, σ²(model×item) 0.03, σ²(run) 0.09 | 2 × 50 × 3 | 94.7 % | 94.6 % | 94.7 % | 94.8 % | 94.7 % |
+| Normal, σ²(model×item) 0.09, σ²(run) 0.03 | 2 × 30 × 2 | 94.6 % | 94.5 % | 94.6 % | 94.7 % | 94.8 % |
+| Normal, σ²(model×item) 0.03, σ²(run) 0.09 | 10 × 100 × 3 | 95.1 % | 95.0 % | 95.1 % | 95.2 % | 95.2 % |
+| Normal, σ²(model×item) 0.005, σ²(run) 0.12 | 5 × 50 × 2 | 96.5 % | 97.6 % | 97.9 % | 97.6 % | 96.0 % |
+| Normal, σ²(model×item) 0.03, σ²(run) 0.09 | 5 × 50 × 1 | 95.2 % | refused | refused | refused | refused |
+| Normal, σ²(model×item) 0.03, σ²(run) 0.09 | 2 × 20 × 2 | 96.1 % | 95.8 % | 95.2 % | 94.3 % | 94.1 % |
+| Right/wrong, item SD 3, model×item SD 1 | 5 × 50 × 2 | 95.4 % | 96.3 % | 95.8 % | 95.3 % | 95.2 % |
+| Right/wrong, item SD 3, model×item SD 1 | 2 × 30 × 2 | 96.4 % | 97.6 % | 97.2 % | 94.8 % | 93.4 % |
+| Right/wrong, item SD 1.5, model×item SD 0.7 | 2 × 50 × 2 | 96.1 % | 98.0 % | 97.9 % | 96.5 % | 95.2 % |
+| Right/wrong, item SD 3, model×item SD 1 | 2 × 30 × 3 | 96.2 % | 96.7 % | 95.0 % | 93.1 % | 92.8 % |
+| Right/wrong, item SD 1, model×item SD 0.3 | 10 × 100 × 3 | 94.7 % | 96.3 % | 97.0 % | 96.3 % | 95.3 % |
+| Right/wrong, item SD 1, model×item SD 0.1 | 5 × 50 × 2 | 93.1 % | 94.7 % | 95.4 % | 96.2 % | 97.0 % |
+| Right/wrong, item SD 3, model×item SD 1 | 5 × 50 × 1 | 95.8 % | refused | refused | refused | refused |
+| Right/wrong, item SD 3, model×item SD 1 | 2 × 20 × 2 | 95.8 % | 97.9 % | 97.6 % | 96.7 % | 91.8 % |
+
+The right/wrong rows vary item difficulty with a standard deviation of 1 to 3 logits. The test suite
+repeats two of these settings with 4,000 pilots each and a fixed seed.
+
 ## Seeds and random streams recovered from the archives
 
 One Capability (`frontier-ai-economic-validity`, `notebook/analysis.ipynb`, commit `946ce845`):
