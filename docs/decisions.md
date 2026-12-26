@@ -474,3 +474,34 @@ from seven collections, downloaded for the check and not vendored:
   `check_samples` lists them. A metric need not be an item mean, so this is a question for whoever
   produced the record, and the reader reports it without correcting it.
 - **HELM Capabilities reads as a complete 68 × 6 matrix,** one column of which is the mean of the others.
+
+# T12 — `benchprobe.plan`, items and runs (2026-12-26)
+
+A planner that reads a pilot and returns the items and runs an evaluation needs. No existing estimator
+changed and no dependency was added.
+
+- **The formulas are textbook generalisability theory,** and the detectable difference is Miller's (2024)
+  Eq. 10. The interval combines two known methods, the jackknife over items and the method of variance
+  estimates recovery (Zou and Donner, *Statistics in Medicine* 27:1693, 2008, doi:10.1002/sim.3095).
+  Only that paper's abstract was read, and it describes a difference between two measures. The
+  correlation term used here follows from the variance of a sum, and the evidence that the combination
+  works is the simulation.
+- **The jackknife alone was not enough.** The ticket named it for the whole interval. It covers well when
+  the plan has no more runs than the pilot. Beyond that, run noise has to be subtracted and the estimate
+  sits near its lower bound, where coverage of a nominal 95 % interval fell to 80 % at five planned runs
+  from a two-run pilot, and to 69 % at ten (3,000 simulated pilots each). Recovering the limits of each
+  variance first removed the failure. `docs/reproducibility.md` has the coverage of the shipped code.
+- **Pilots under 30 items draw a warning and are not refused.** With 2 models and 20 right/wrong items,
+  coverage fell to 91.8 % at ten planned runs.
+- **Negative estimates are returned as computed** and counted as zero in a plan. Truncating them silently
+  would hide that the pilot could not separate the two sources.
+- **Unbalanced pilots are refused.** Estimates for them depend on a choice of method, and filling gaps
+  would invent data.
+- **The coverage test first failed, by chance.** With 400 simulated pilots, one of its six rates came out
+  at 366 (91.5 %) against a lower line of 92 %. The same setting gave 95.3 % over 10,000 fresh pilots. The
+  count was raised to 4,000 and the seed and the 92 % to 99 % line were left as they were.
+- **Miller's Eq. 10 example prints 13.2 % and 7.5 %; the formula with its stated inputs gives 13.27 % and
+  7.57 %.** The test holds both, with a tolerance of 0.1 points on the printed values.
+- **The published components come from the `Machines` data** of R's nlme package, six workers by three
+  machines by three repeats. The printed values were read from Meier's course text, which fits the model
+  in lme4.

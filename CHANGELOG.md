@@ -4,6 +4,8 @@
 
 - `benchprobe.records` reads Every Eval Ever evaluation records, aggregate and item-level, into a
   `ScoreMatrix`, and compares item-level files with the scores they were published as.
+- `benchprobe.plan` estimates, from a small pilot, how many items and runs an evaluation needs to
+  separate two models and the smallest difference a design detects, each with a 95 % interval.
 - SPEC §1a amends the scope.
 
 ## 0.1.1 — 2026-10-22

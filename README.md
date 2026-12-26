@@ -86,6 +86,26 @@ everything else is kept raw with the reason. Repeated cells, and items scored by
 evaluator or harness, are refused until you say what to do with them. Leave out composite rows, such as
 HELM's "Mean score", before a factor analysis: they are averages of the other columns.
 
+## Planning an evaluation
+
+`benchprobe.plan` takes a small pilot, in which every model answers every item equally often, and
+estimates the size of evaluation needed to separate two models.
+
+```python
+from benchprobe.plan import components, detectable_difference, plan
+
+pilot = components(scores)                       # columns: model, item, run, score
+print(detectable_difference(pilot, items=500))   # smallest difference 500 items detect
+print(plan(pilot, difference=0.03, runs=(1, 3), max_items=2000))   # items needed, per design
+```
+
+Both answers are for a two-sided 5 % test with 80 % power, and both carry a 95 % interval because a small
+pilot is itself uncertain. Planning on `items_high` guards against an unlucky pilot. One run per item is
+the best use of a budget when new items are available, and extra runs help when the benchmark has a fixed
+number of them. The plan covers one comparison between two models on independent items, and it leaves out
+differences between human or model judges. Its formula is the one in
+[Miller (2024)](https://arxiv.org/abs/2411.00640).
+
 ## The three studies it reproduces
 
 `benchprobe.studies` holds one function per study; nothing outside that package knows a benchmark
