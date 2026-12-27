@@ -1,6 +1,6 @@
 # benchprobe
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22705351.svg)](https://doi.org/10.5281/zenodo.22705351)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22705350.svg)](https://doi.org/10.5281/zenodo.22705350)
 
 **Install:** `pip install benchprobe`
 
@@ -14,9 +14,9 @@ it answers four questions the evaluation literature keeps asking by hand:
 | `predict` | Does the battery predict a held-out criterion better than a single index? | Leave-one-benchmark-out with in-fold factor re-estimation, a rung ladder from date-only to k-factor + covariates, pooled ΔMSE with bootstrap intervals |
 | `irt` | Where does each model sit on a common scale, with a standard error, and which benchmarks discriminate? | Samejima continuous response model on logit scores, two-stage fixed-parameter anchor linking, Hessian-based convergence diagnostics |
 
-What makes it different from writing these yourself: **every estimator is validated by reproducing
-the published numbers of three studies from hash-pinned data** — 44 acceptance tests, tolerances
-declared before the code was written and never loosened, and a reproducibility ledger stating for each
+What makes it different from writing these yourself: **every estimator in these four layers is
+validated by reproducing the published numbers of three studies from hash-pinned data** — 44
+acceptance tests, tolerances declared before the code was written and never loosened, and a reproducibility ledger stating for each
 number whether it is *recomputed*, *statistically reproduced* or *regenerated*. The studies are the
 library's validation suite, not its purpose; your data is.
 
@@ -106,6 +106,9 @@ number of them. The plan covers one comparison between two models on independent
 differences between human or model judges. Its formula is the one in
 [Miller (2024)](https://arxiv.org/abs/2411.00640).
 
+The planner is checked against published worked examples and by simulation
+(`docs/reproducibility.md`). It has not yet been tried on data from a real evaluation.
+
 ## The three studies it reproduces
 
 `benchprobe.studies` holds one function per study; nothing outside that package knows a benchmark
@@ -125,8 +128,8 @@ archives — including the ones that are corrections to the archives themselves.
 ## What it is not
 
 Not a leaderboard, a scraper, a model runner, a dashboard or an "audit in an afternoon". It
-computes statistics on tables you already have, and it carries no claim its validation studies do
-not carry. If you need a general benchmark-auditing product, see tinyBenchmarks, MetaBench or
+computes statistics on tables you already have, and it claims no more than its validation
+shows. If you need a general benchmark-auditing product, see tinyBenchmarks, MetaBench or
 PSN-IRT; if you need the specific estimators those papers use, validated against their numbers,
 this is it.
 

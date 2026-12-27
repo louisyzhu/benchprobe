@@ -2,21 +2,23 @@ cff-version: 1.2.0
 message: "If you use benchprobe, cite this release by version and the study whose numbers you rely on."
 title: "benchprobe: psychometrics for AI benchmark scores"
 type: software
-version: 0.1.1
-date-released: "2026-10-22"
+version: 0.2.0
+date-released: "2026-12-27"
 authors:
   - family-names: Zhu
     given-names: Louis Yiven
     orcid: "https://orcid.org/0009-0001-5579-0340"
 license: MIT
-doi: "10.5281/zenodo.22705351"
+doi: "10.5281/zenodo.22705350"  # all versions; Zenodo gives each release its own DOI as well
 repository-code: "https://github.com/louisyzhu/benchprobe"
 abstract: >-
   A Python library for the psychometric analysis of AI benchmark scores: reliability and grader
   agreement (trust), factor structure and incremental validity (measure), leave-one-benchmark-out
   prediction with bootstrap uncertainty (predict), and continuous-response item-response scaling
-  with anchor linking (irt). Every estimator is validated by reproducing the published numbers of
-  three studies from hash-pinned data, with a per-number reproducibility ledger.
+  with anchor linking (irt). Every estimator in those four layers is validated by reproducing the
+  published numbers of three studies from hash-pinned data, with a per-number reproducibility ledger.
+  The library also reads Every Eval Ever evaluation records (records) and estimates from a pilot how
+  many items and runs an evaluation needs (plan).
 references:
   - type: article
     title: "One Capability or Many? Testing the Economic Validity of Frontier AI Evaluation"

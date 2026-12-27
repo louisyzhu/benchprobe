@@ -505,3 +505,17 @@ changed and no dependency was added.
 - **The published components come from the `Machines` data** of R's nlme package, six workers by three
   machines by three repeats. The printed values were read from Meier's course text, which fits the model
   in lme4.
+
+# v0.2.0 — release preparation (2026-12-27)
+
+The first release with `benchprobe.records` (T11) and `benchprobe.plan` (T12). No estimator changed.
+
+- **0.2.0, a minor version,** because two modules are new and one installation extra is gone.
+- **The `irt` extra is removed,** as the v0.1 section said it would be at v0.2 if nothing needed it. No
+  module imports torch. The lockfile loses torch and the packages only torch required, and every other
+  pinned version is unchanged.
+- **The DOI in `CITATION.cff` and the README is now the one for all versions** (10.5281/zenodo.22705350).
+  Both files carried the DOI of 0.1.0, although Zenodo had given 0.1.1 its own, 10.5281/zenodo.23551290. A
+  release cannot contain its own DOI, because Zenodo mints it after publication.
+- **"Every estimator is validated by reproducing three studies" now names the four layers.** The planner
+  is checked against published worked examples and by simulation, and the README says so.

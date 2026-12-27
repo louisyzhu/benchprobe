@@ -1,6 +1,6 @@
 [project]
 name = "benchprobe"
-version = "0.1.1"
+version = "0.2.0"
 description = "Psychometrics for AI benchmark scores — reliability, factor structure, predictive validity and item-response scaling — validated by reproducing three published studies from pinned data."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -32,11 +32,6 @@ dependencies = [
 [project.urls]
 Repository = "https://github.com/louisyzhu/benchprobe"
 Issues = "https://github.com/louisyzhu/benchprobe/issues"
-
-[project.optional-dependencies]
-# Retained but unused: benchprobe.irt (T6) reproduces the archive's Adam-then-L-BFGS fit in
-# NumPy/SciPy with an analytic gradient, so torch is not needed. Kept for a future GPU path only.
-irt = ["torch>=2.4"]
 
 [dependency-groups]
 dev = [
